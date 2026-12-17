@@ -74,5 +74,40 @@
     </p>
   </div>
 
+  <script>
+  const signupForm = document.querySelector('form');
+  
+  signupForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const name = signupForm.elements[0].value;
+    const email = signupForm.elements[1].value;
+    const password = signupForm.elements[2].value;
+    const confirmPassword = signupForm.elements[3].value;
+    
+    if (!name || !email || !password || !confirmPassword) {
+      alert('Please fill in all fields');
+      return;
+    }
+    
+    if (!email.includes('@')) {
+      alert('Please enter a valid email address');
+      return;
+    }
+    
+    if (password.length < 6) {
+      alert('Password must be at least 6 characters');
+      return;
+    }
+    
+    if (password !== confirmPassword) {
+      alert('Passwords do not match');
+      return;
+    }
+    
+    alert('Account created successfully! You can now log in.');
+    window.location.href = 'index.html';
+  });
+</script>
 </body>
 </html>
